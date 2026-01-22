@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>الطلبات</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="badge">📦 الطلبات الواردة</div>
+      <div class="badge"><a href="/dashboard">🏠 رجوع</a></div>
+    </div>
+
+    <div class="card">
+      <div class="h1">كل الطلبات</div>
+
+      <div class="filters">
+        <a class="chip {% if not current_status %}active{% endif %}" href="/orders">الكل</a>
+        <a class="chip {% if current_status=='جديد' %}active{% endif %}" href="/orders?status=جديد">🆕 جديد</a>
+        <a class="chip {% if current_status=='قيد التنفيذ' %}active{% endif %}" href="/orders?status=قيد التنفيذ">⏳ قيد التنفيذ</a>
+        <a class="chip {% if current_status=='مكتمل' %}active{% endif %}" href="/orders?status=مكتمل">✅ مكتمل</a>
+      </div>
+
+      {% if orders|length == 0 %}
+        <div class="msg">ما في طلبات هون.</div>
+      {% endif %}
+
+      {% for o in orders %}
+      <div class="order {% if o[6]=='جديد' %}new-order{% endif %}" data-status="{{o[6]}}">
+        <div class="order-top">
+          <div style="width:100%;">
+            <div><b>#{{o[0]}}</b> — {{o[1]}} ({{o[2]}}$)</div>
+            {% if o[6]=='جديد' %}<span class="badge badge-new">NEW</span>{% endif %}
+            <span class="badge status-badge">{{o[6]}}</span>
+
+            <div class="small">👤 {{o[3]}} — 📞 {{o[4]}}</div>
+            {% if o[5] %}<div class="small">📝 {{o[5]}}</div>{% endif %}
+            <div class="small">🕒 {{o[7]}}</div>
+
+            <div class="row" style="margin-top:10px;">
+              <a class="btn btn-blue" href="/orders/{{o[0]}}/status/جديد">🆕 جديد</a>
+              <a class="btn btn-orange" href="/orders/{{o[0]}}/status/قيد التنفيذ">⏳ قيد التنفيذ</a>
+              <a class="btn btn-green" href="/orders/{{o[0]}}/status/مكتمل">✅ مكتمل</a>
+              <a class="btn btn-red" href="/orders/delete/{{o[0]}}">🗑️ حذف</a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</body>
+</html>

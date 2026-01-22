@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}طلباتي{% endblock %}
+{% block page_title %}🧾 طلباتي{% endblock %}
+
+{% block head %}
+<style>
+  .filters{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom: 14px;
+  }
+  .chip{
+    text-decoration:none;
+    color:#fff;
+    padding:10px 16px;
+    border-radius: 18px;
+    font-weight:700;
+    border:1px solid rgba(255,255,255,.10);
+    background: rgba(255,255,255,.06);
+    transition:.15s;
+  }
+  .chip:hover{ transform: translateY(-1px); }
+
+  /* ✅ ألوان مختلفة */
+  .chip-all{ background: rgba(59,130,246,.20); border-color: rgba(59,130,246,.35); }
+  .chip-new{ background: rgba(16,185,129,.18); border-color: rgba(16,185,129,.35); }
+  .chip-run{ background: rgba(245,158,11,.18); border-color: rgba(245,158,11,.35); }
+  .chip-done{ background: rgba(168,85,247,.18); border-color: rgba(168,85,247,.35); }
+
+  .chip-active{
+    box-shadow: 0 0 0 2px rgba(255,255,255,.18) inset;
+    transform: translateY(-1px);
+  }
+
+  .order{
+    margin-top: 12px;
+    padding: 14px;
+    border-radius: 22px;
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.08);
+  }
+
+  .row{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    align-items:flex-start;
+  }
+
+  .status{
+    padding: 8px 12px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 13px;
+    border: 1px solid rgba(255,255,255,.10);
+  }
+  .s-new{ background: rgba(16,185,129,.18); border-color: rgba(16,185,129,.35); }
+  .s-run{ background: rgba(245,158,11,.18); border-color: rgba(245,158,11,.35); }
+  .s-done{ background: rgba(168,85,247,.18); border-color: rgba(168,85,247,.35); }
+
+  .meta{ opacity:.85; font-size: 13px; margin-top:6px; }
+  .price{ font-size: 18px; font-weight: 900; }
+
+  .btn-shop{
+    display:block;
+    margin-top:12px;
+    text-align:center;
+    padding: 12px 14px;
+    border-radius: 18px;
+    background: rgba(99,102,241,.25);
+    border: 1px solid rgba(99,102,241,.35);
+    color:#fff;
+    text-decoration:none;
+    font-weight: 800;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <div class="filters">
+      <a class="chip chip-all {% if not current_status %}chip-active{% endif %}" href="/my-orders">الكل</a>
+      <a class="chip chip-new {% if current_status=='جديد' %}chip-active{% endif %}" href="/my-orders?status=جديد">جديد</a>
+      <a class="chip chip-run {% if current_status=='قيد التنفيذ' %}chip-active{% endif %}" href="/my-orders?status=قيد التنفيذ">قيد التنفيذ</a>
+      <a class="chip chip-done {% if current_status=='مكتمل' %}chip-active{% endif %}" href="/my-orders?status=مكتمل">مكتمل</a>
+    </div>
+
+    {% if orders|length == 0 %}
+      <div style="opacity:.8; text-align:center; padding:16px;">
+        ما عندك طلبات بهالحالة 👌
+      </div>
+    {% endif %}
+
+    {% for o in orders %}
+      {# o = (id, product_name, price, status, created_at, seller_username) #}
+
+      {% set st = o[3] %}
+      {% set st_class = 's-new' if st=='جديد' else ('s-run' if st=='قيد التنفيذ' else 's-done') %}
+
+      <div class="order">
+        <div class="row">
+          <div>
+            <div style="font-size:18px; font-weight:900;">{{ o[1] }} — #{{ o[0] }}</div>
+            <div class="meta">🕒 {{ o[4] }}</div>
+            <div class="meta">👤 البائع: {{ o[5] }}</div>
+          </div>
+
+          <div style="text-align:left;">
+            <div class="status {{ st_class }}">{{ st }}</div>
+            <div class="price" style="margin-top:8px;">$ {{ o[2] }}</div>
+          </div>
+        </div>
+
+        <!-- ✅ زر زيارة متجر البائع (ما لازم يعطي 404) -->
+        <a class="btn-shop" href="/shop/{{ o[5] }}">🏪 زيارة متجر البائع</a>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}

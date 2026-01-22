@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>{% block title %}MiniBizKit{% endblock %}</title>
+
+  <!-- إذا عندك ملف CSS عام -->
+  <link rel="stylesheet" href="/static/style.css">
+
+  <style>
+    /* ✅ fallback ستايل (لو ما كان عندك style.css كامل) */
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial;
+      background: radial-gradient(circle at top, #0b1630, #040914);
+      color:#fff;
+      min-height:100vh;
+    }
+    .wrap{
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px 14px 90px;
+    }
+
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      margin-bottom:14px;
+    }
+    .badge-user{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:999px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.08);
+      backdrop-filter: blur(12px);
+    }
+
+    .card{
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 22px;
+      padding: 14px;
+      box-shadow: 0 10px 40px rgba(0,0,0,.35);
+      backdrop-filter: blur(14px);
+    }
+
+    /* ✅ Bottom Navbar */
+    .bottom-nav{
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 12px;
+      width: min(980px, calc(100% - 18px));
+      background: rgba(0,0,0,.35);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 22px;
+      display:flex;
+      justify-content:space-around;
+      padding: 10px 6px;
+      backdrop-filter: blur(16px);
+      z-index:999;
+    }
+    .nav-item{
+      text-decoration:none;
+      color: rgba(255,255,255,.75);
+      font-size: 13px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:6px;
+      padding: 8px 12px;
+      border-radius: 16px;
+      transition: .15s;
+    }
+    .nav-item:hover{ background: rgba(255,255,255,.06); }
+    .nav-active{
+      background: rgba(59,130,246,.22);
+      border: 1px solid rgba(59,130,246,.35);
+      color:#fff;
+    }
+
+  </style>
+
+  {% block head %}{% endblock %}
+</head>
+
+<body>
+  <div class="wrap">
+
+    <div class="topbar">
+      <div class="badge-user">👤 {{ username or "زائر" }}</div>
+      <div class="badge-user">{% block page_title %}MiniBizKit{% endblock %}</div>
+    </div>
+
+    {% block content %}{% endblock %}
+  </div>
+
+  <div class="bottom-nav">
+    <a class="nav-item {% if active=='home' %}nav-active{% endif %}" href="/dashboard">🏠<span>الرئيسية</span></a>
+    <a class="nav-item {% if active=='market' %}nav-active{% endif %}" href="/market">🛒<span>السوق</span></a>
+    <a class="nav-item {% if active=='cart' %}nav-active{% endif %}" href="/cart">🧺<span>السلة</span></a>
+    <a class="nav-item {% if active=='myorders' %}nav-active{% endif %}" href="/my-orders">🧾<span>طلباتي</span></a>
+  </div>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,145 @@
+*{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial}
+body{margin:0;background:radial-gradient(circle at top,#071022,#030816);color:#fff}
+a{color:#8bb8ff;text-decoration:none}
+.container{max-width:560px;margin:0 auto;padding:14px 12px 90px}
+.card{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:18px;
+  padding:14px;
+  margin-bottom:12px;
+  backdrop-filter: blur(8px);
+}
+.center{text-align:center}
+.h1{font-size:18px;font-weight:800;margin-bottom:6px}
+.p{font-size:13px;color:rgba(255,255,255,0.75)}
+.small{font-size:12px;color:rgba(255,255,255,0.65);margin-top:4px}
+.msg{
+  margin-top:10px;
+  background:rgba(46,125,255,0.14);
+  border:1px solid rgba(46,125,255,0.35);
+  padding:10px;
+  border-radius:12px;
+  font-size:13px;
+}
+
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.badge{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.09);
+  padding:7px 10px;
+  border-radius:14px;
+  font-size:12px;
+}
+
+.form{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.inp{
+  width:100%;
+  padding:12px 12px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,0.12);
+  background:rgba(0,0,0,0.25);
+  color:#fff;
+  outline:none;
+}
+.inp::placeholder{color:rgba(255,255,255,0.45)}
+
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{
+  display:inline-block;
+  padding:12px 12px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,0.12);
+  text-align:center;
+  font-size:13px;
+  color:#fff;
+  background:rgba(255,255,255,0.05);
+}
+.w100{width:100%}
+.btn-blue{background:linear-gradient(135deg,#2e7dff,#225de0);border:none}
+.btn-green{background:linear-gradient(135deg,#2ecc71,#1ea85a);border:none}
+.btn-dark{background:linear-gradient(135deg,#273043,#1a2232);border:none}
+.btn-purple{background:linear-gradient(135deg,#7b61ff,#5a4bdc);border:none}
+.btn-orange{background:linear-gradient(135deg,#ff9f43,#ff7a18);border:none}
+.btn-red{background:linear-gradient(135deg,#ff5b5b,#d63031);border:none}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.stat{
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:16px;
+  padding:10px;
+  text-align:center;
+}
+.num{font-size:18px;font-weight:900;margin-top:4px}
+
+.order{
+  margin-top:10px;
+  padding:12px;
+  border-radius:16px;
+  border:1px solid rgba(255,255,255,0.08);
+  background:rgba(0,0,0,0.18);
+}
+.order-top{display:flex;justify-content:space-between;gap:10px}
+
+.badge{
+  display:inline-block;
+  font-size:12px;
+  padding:4px 8px;
+  border-radius:10px;
+  margin-top:6px;
+  color:#fff;
+}
+.badge-new{background:#2e7dff}
+.status-badge{background:rgba(255,255,255,0.12)}
+
+/* حالات الطلب عبر data-status */
+.order[data-status="جديد"]{border-left:4px solid #2e7dff}
+.order[data-status="قيد التنفيذ"]{border-left:4px solid #ff9f43}
+.order[data-status="مكتمل"]{border-left:4px solid #2ecc71;opacity:0.95}
+.order[data-status="جديد"] .status-badge{background:#2e7dff}
+.order[data-status="قيد التنفيذ"] .status-badge{background:#ff9f43}
+.order[data-status="مكتمل"] .status-badge{background:#2ecc71}
+
+.new-order{
+  border:2px solid #2e7dff;
+  box-shadow:0 0 0 3px rgba(46,125,255,0.12);
+}
+
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.chip{
+  padding:7px 12px;border-radius:12px;
+  border:1px solid rgba(255,255,255,0.12);
+  color:rgba(255,255,255,0.9);
+  font-size:13px;
+}
+.chip.active{background:rgba(46,125,255,0.25);border-color:rgba(46,125,255,0.6)}
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+.prod{
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:16px;
+  padding:10px;
+}
+.prod img{
+  width:100%;height:120px;object-fit:cover;border-radius:12px;
+  border:1px solid rgba(255,255,255,0.08)
+}
+.name{font-weight:800;margin-top:8px}
+.price{color:rgba(255,255,255,0.85);margin-top:2px}
+
+/* Bottom Navbar */
+.navbar{
+  position:fixed;left:0;right:0;bottom:0;
+  background:rgba(0,0,0,0.35);
+  border-top:1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+  display:flex;justify-content:space-around;
+  padding:10px 6px;
+}
+.nav-item{color:rgba(255,255,255,0.7);font-size:11px;text-align:center;width:25%}
+.nav-item .ico{font-size:18px;margin-bottom:4px}
+.nav-item.active{color:#fff}
+
+select.inp { appearance: none; -webkit-appearance: none; }

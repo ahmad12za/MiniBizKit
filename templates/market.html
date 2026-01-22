@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>السوق</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <!-- Topbar بسيط (بدون زحمة أزرار) -->
+  <div class="topbar" style="position:sticky;top:0;z-index:10;">
+    <div class="row" style="align-items:center;justify-content:space-between;">
+      <div class="badge">🛒 السوق</div>
+      <div class="badge">
+        {% if username %}👤 {{ username }}{% else %}<a href="/">تسجيل دخول</a>{% endif %}
+      </div>
+    </div>
+
+    <form class="row" method="GET" action="/market" style="margin-top:10px;">
+      <input class="inp" name="q" value="{{ q }}" placeholder="🔎 ابحث باسم المنتج..." style="flex:2;min-width:160px;">
+      <select class="inp" name="sort" style="flex:1;min-width:120px;">
+        <option value="" {% if not sort %}selected{% endif %}>الأحدث</option>
+        <option value="price_asc" {% if sort=='price_asc' %}selected{% endif %}>الأرخص</option>
+        <option value="price_desc" {% if sort=='price_desc' %}selected{% endif %}>الأغلى</option>
+      </select>
+      <button class="btn btn-blue" type="submit">بحث</button>
+    </form>
+  </div>
+
+  <div class="container">
+
+    {% if q %}
+      <div class="small" style="margin:10px 0;">نتائج البحث عن: <b>{{ q }}</b></div>
+    {% endif %}
+
+    {% if items|length == 0 %}
+      <div class="card">
+        <div class="msg">لا يوجد منتجات مطابقة 🔍</div>
+      </div>
+    {% endif %}
+
+    <div class="grid">
+      {% for it in items %}
+        <div class="prod">
+          {% if it[3] %}
+            <img src="/static/uploads/{{ it[3] }}" alt="">
+          {% endif %}
+
+          <div class="name">{{ it[1] }}</div>
+          <div class="price">{{ it[2] }} $</div>
+
+          <div class="small">👤 <a href="/shop/{{ it[4] }}">{{ it[4] }}</a></div>
+
+          <a class="btn btn-blue w100" href="/add-to-cart/{{ it[0] }}">➕ أضف للسلة</a>
+        </div>
+      {% endfor %}
+    </div>
+
+  </div>
+
+  <!-- Navbar تحت -->
+  <div class="navbar">
+    <a class="nav-item" href="/dashboard"><div class="ico">🏠</div><div>الرئيسية</div></a>
+    <a class="nav-item active" href="/market"><div class="ico">🛒</div><div>السوق</div></a>
+    <a class="nav-item" href="/cart"><div class="ico">🧺</div><div>السلة</div></a>
+    <a class="nav-item" href="/my-orders"><div class="ico">🧾</div><div>طلباتي</div></a>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>لوحة التحكم</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="manifest" href="/static/manifest.json">
+  <meta name="theme-color" content="#2e7dff">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+</head>
+<body>
+  <div class="container">
+
+    <div class="topbar">
+      <div class="badge">✨ لوحة التحكم</div>
+      <div class="badge">👤 {{username}} | <a href="/logout">خروج</a></div>
+    </div>
+
+    <div class="card">
+      <div class="p">إحصائيات سريعة</div>
+
+      <div class="stats">
+        <div class="stat"><div class="small">الأرباح</div><div class="num">{{revenue}}$</div></div>
+        <div class="stat"><div class="small">المكتملة</div><div class="num">{{done}}</div></div>
+        <div class="stat"><div class="small">الطلبات</div><div class="num">{{total}}</div></div>
+      </div>
+
+      <div class="row" style="margin-top:12px;">
+        <a class="btn btn-blue" href="/orders">📦 الطلبات الواردة</a>
+        <a class="btn btn-green" href="/products">📦 منتجاتي</a>
+        <a class="btn btn-dark" href="/shop/{{username}}">🛍️ متجري</a>
+      </div>
+
+      <div class="row" style="margin-top:10px;">
+        <a class="btn btn-purple" href="/market">🛒 السوق</a>
+        <a class="btn btn-orange" href="/my-orders">🧾 طلباتي</a>
+        <a class="btn btn-blue" href="/cart">🧺 السلة {% if cart_count %}({{cart_count}}){% endif %}</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="h1">🔔 تنبيه</div>
+      <div class="p">عندك <b>{{new_count}}</b> طلب جديد بانتظارك</div>
+
+      {% if new_count > 0 %}
+      <div class="row" style="margin-top:10px;">
+        <a class="btn btn-blue" href="/orders?status=جديد">🆕 عرض الطلبات الجديدة</a>
+      </div>
+      {% endif %}
+
+      <button id="installBtn" class="btn btn-green w100" style="display:none; margin-top:10px;">
+        📲 تثبيت التطبيق
+      </button>
+    </div>
+
+    <div class="card">
+      <div class="h1">📌 آخر الطلبات</div>
+
+      {% if orders|length == 0 %}
+        <div class="msg">ما في طلبات بعد.</div>
+      {% endif %}
+
+      {% for o in orders %}
+      <div class="order" data-status="{{o[6]}}">
+        <div class="order-top">
+          <div style="width:100%;">
+            <div><b>#{{o[0]}}</b> — {{o[1]}} ({{o[2]}}$)</div>
+            <span class="badge status-badge">{{o[6]}}</span>
+            <div class="small">👤 {{o[3]}} — 📞 {{o[4]}}</div>
+            <div class="small">🕒 {{o[7]}}</div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+  </div>
+
+  <div class="navbar">
+    <a class="nav-item active" href="/dashboard"><div class="ico">🏠</div><div>الرئيسية</div></a>
+    <a class="nav-item" href="/market"><div class="ico">🛒</div><div>السوق</div></a>
+    <a class="nav-item" href="/cart"><div class="ico">🧺</div><div>السلة</div></a>
+    <a class="nav-item" href="/my-orders"><div class="ico">🧾</div><div>طلباتي</div></a>
+  </div>
+
+  <script>
+    // PWA install button
+    let deferredPrompt;
+    const installBtn = document.getElementById("installBtn");
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.style.display = "block";
+    });
+
+    installBtn.addEventListener("click", async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      installBtn.style.display = "none";
+    });
+
+    // register service worker
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/service-worker.js");
+    }
+  </script>
+</body>
+</html>

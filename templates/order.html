@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>طلب المنتج</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="manifest" href="/static/manifest.json">
+  <meta name="theme-color" content="#2e7dff">
+</head>
+<body>
+  <div class="container">
+
+    <div class="topbar">
+      <div class="badge">🧾 طلب المنتج</div>
+      <div class="badge"><a href="/market">🛒 رجوع للسوق</a></div>
+    </div>
+
+    <div class="card">
+      <div class="h1">{{product[1]}}</div>
+      <div class="p">السعر: <b>{{product[2]}}$</b></div>
+
+      {% if product[3] %}
+        <img class="bigimg" src="/static/uploads/{{product[3]}}">
+      {% endif %}
+
+      {% if msg %}
+        <div class="msg">{{msg}}</div>
+      {% endif %}
+
+      <form method="POST" class="form" style="margin-top:10px;">
+        <input class="inp" name="customer_name" placeholder="اسمك" required>
+        <input class="inp" name="customer_phone" placeholder="رقم الهاتف" required>
+        <input class="inp" name="notes" placeholder="ملاحظات (اختياري)">
+        <button class="btn btn-green w100">✅ إرسال الطلب</button>
+      </form>
+    </div>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>متجر {{ shop_username }}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/static/style.css">
+
+  <style>
+    /* تحسينات خفيفة فقط لهذه الصفحة (بدون تخريب باقي التصميم) */
+    .shop-head { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .shop-sub { opacity:.85; font-size:13px; margin-top:6px; }
+    .link-row { display:flex; gap:8px; align-items:center; margin-top:8px; }
+    .link-row .inp { flex:1; }
+    .qr-wrap { display:flex; gap:12px; align-items:center; margin-top:10px; }
+    .mini-qr { width:110px; height:110px; border-radius:14px; border:1px solid rgba(255,255,255,.10); background:#fff; }
+    .hint { font-size:12px; opacity:.7; margin-top:6px; text-align:center; }
+
+    .modal{
+      position:fixed; inset:0;
+      background:rgba(0,0,0,.55);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index:999;
+      padding:16px;
+    }
+    .modal-card{
+      width:min(420px, 100%);
+      background:rgba(10,16,35,.95);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:18px;
+      padding:14px;
+    }
+    .modal-card img{
+      width:100%;
+      max-width:320px;
+      height:auto;
+      display:block;
+      margin:10px auto 0;
+      border-radius:16px;
+      background:#fff;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Topbar بسيط مثل باقي الصفحات -->
+  <div class="topbar" style="position:sticky;top:0;z-index:10;">
+    <div class="shop-head">
+      <div class="badge">🏪 متجر {{ shop_username }}</div>
+      <a class="badge" href="/market">🛒 السوق</a>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- Card رابط + نسخ + QR صغير -->
+    <div class="card">
+      <div class="h1">رابط المتجر</div>
+      <div class="shop-sub">شارك الرابط أو امسح الـ QR لفتح المتجر بسرعة</div>
+
+      <div class="link-row">
+        <input id="shopLink" class="inp" value="{{ shop_url }}" readonly>
+        <button class="btn btn-blue" type="button" onclick="copyShopLink()">نسخ</button>
+      </div>
+
+      <div class="qr-wrap">
+        <img
+          class="mini-qr"
+          src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data={{ shop_url | urlencode }}"
+          alt="QR"
+        >
+        <div style="flex:1;">
+          <div class="small">📷 QR سريع</div>
+          <div class="small" style="opacity:.75;">حجم صغير حتى ما يعجّق الصفحة</div>
+          <button class="btn btn-purple" type="button" style="margin-top:8px;"
+            onclick="document.getElementById('qrModal').style.display='flex'">
+            عرض QR كبير
+          </button>
+        </div>
+      </div>
+
+      <div class="hint">✅ نصيحة: خلي الـ QR كبير فقط عند الحاجة</div>
+    </div>
+
+    <!-- بحث + ترتيب (مثل السوق) -->
+    <div class="card">
+      <div class="h1">المنتجات</div>
+
+      <form class="row" method="GET" action="/shop/{{ shop_username }}" style="margin-top:10px;">
+        <input class="inp" name="q" value="{{ q }}" placeholder="🔎 ابحث باسم المنتج..." style="flex:2;min-width:160px;">
+        <select class="inp" name="sort" style="flex:1;min-width:120px;">
+          <option value="" {% if not sort %}selected{% endif %}>الأحدث</option>
+          <option value="price_asc" {% if sort=='price_asc' %}selected{% endif %}>الأرخص</option>
+          <option value="price_desc" {% if sort=='price_desc' %}selected{% endif %}>الأغلى</option>
+        </select>
+        <button class="btn btn-blue" type="submit">بحث</button>
+      </form>
+
+      {% if q %}
+        <div class="small" style="margin-top:10px;">نتائج البحث عن: <b>{{ q }}</b></div>
+      {% endif %}
+    </div>
+
+    {% if products|length == 0 %}
+      <div class="card">
+        <div class="msg">لا يوجد نتائج 🔍</div>
+      </div>
+    {% endif %}
+
+    <div class="grid">
+      {% for p in products %}
+        <div class="prod">
+          {% if p[3] %}
+            <img src="/static/uploads/{{ p[3] }}" alt="">
+          {% endif %}
+
+          <div class="name">{{ p[1] }}</div>
+          <div class="price">{{ p[2] }} $</div>
+
+          <a class="btn btn-blue w100" href="/add-to-cart/{{ p[0] }}">➕ أضف للسلة</a>
+        </div>
+      {% endfor %}
+    </div>
+
+  </div>
+
+  <!-- Navbar ثابت مثل باقي الصفحات -->
+  <div class="navbar">
+    <a class="nav-item" href="/dashboard"><div class="ico">🏠</div><div>الرئيسية</div></a>
+    <a class="nav-item" href="/market"><div class="ico">🛒</div><div>السوق</div></a>
+    <a class="nav-item" href="/cart"><div class="ico">🧺</div><div>السلة</div></a>
+    <a class="nav-item" href="/my-orders"><div class="ico">🧾</div><div>طلباتي</div></a>
+  </div>
+
+  <!-- Modal QR كبير -->
+  <div class="modal" id="qrModal" onclick="this.style.display='none'">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="row" style="justify-content:space-between;">
+        <div class="badge">📷 QR كبير</div>
+        <button class="btn btn-orange" type="button"
+          onclick="document.getElementById('qrModal').style.display='none'">
+          إغلاق
+        </button>
+      </div>
+
+      <img
+        src="https://api.qrserver.com/v1/create-qr-code/?size=420x420&data={{ shop_url | urlencode }}"
+        alt="QR Large"
+      >
+      <div class="hint">اضغط خارج النافذة للإغلاق</div>
+    </div>
+  </div>
+
+  <!-- Copy (يشتغل حتى على HTTP) -->
+  <script>
+    function copyShopLink(){
+      const el = document.getElementById("shopLink");
+      const text = el.value;
+
+      // محاولة حديثة (قد تفشل على http)
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+          alert("✅ تم نسخ الرابط");
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text){
+      const temp = document.createElement("input");
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+      alert("✅ تم نسخ الرابط");
+    }
+  </script>
+
+</body>
+</html>

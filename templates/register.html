@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>إنشاء حساب</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="manifest" href="/static/manifest.json">
+  <meta name="theme-color" content="#2e7dff">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+</head>
+<body>
+  <div class="container">
+    <div class="card center">
+      <div class="h1">إنشاء حساب ✨</div>
+
+      {% if msg %}<div class="msg">{{msg}}</div>{% endif %}
+
+      <form method="POST" class="form">
+        <input class="inp" name="username" placeholder="اسم المستخدم" required>
+        <input class="inp" type="password" name="password" placeholder="كلمة المرور" required>
+        <button class="btn btn-green w100">إنشاء</button>
+      </form>
+
+      <div class="small" style="margin-top:10px;">
+        عندك حساب؟ <a href="/">تسجيل دخول</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
