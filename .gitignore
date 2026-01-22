@@ -1,0 +1,22 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual env
+venv/
+.venv/
+
+# Database
+*.db
+
+# OS files
+.DS_Store
+
+# Uploads (لو عندك صور رفع)
+uploads/
+static/uploads/
+
+# Tools
+ngrok
+*.tgz
+*.tar.gz
